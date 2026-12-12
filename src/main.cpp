@@ -27,8 +27,8 @@ constexpr int SERVO_Y_PIN = 2;
 constexpr int SERVO_X_MIN = 0;
 constexpr int SERVO_X_MAX = 180;
 constexpr int SERVO_X_CENTER = 90;
-constexpr int SERVO_Y_MIN = 0;
-constexpr int SERVO_Y_MAX = 180;
+constexpr int SERVO_Y_MIN = 60;
+constexpr int SERVO_Y_MAX = 90;
 constexpr int SERVO_Y_CENTER = 90;
 
 ServoEasing servo_x;
