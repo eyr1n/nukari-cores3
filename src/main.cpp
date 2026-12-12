@@ -29,7 +29,7 @@ constexpr int SERVO_X_MAX = 180;
 constexpr int SERVO_X_CENTER = 90;
 constexpr int SERVO_Y_MIN = 60;
 constexpr int SERVO_Y_MAX = 90;
-constexpr int SERVO_Y_CENTER = 90;
+constexpr int SERVO_Y_CENTER = 70;
 
 ServoEasing servo_x;
 ServoEasing servo_y;
@@ -145,6 +145,12 @@ void setup() {
   server.on("/speak", HTTP_POST, handleSpeak);
   server.on("/look", HTTP_POST, handleLook);
   server.begin();
+
+  servo_x.write(SERVO_X_CENTER + 2);
+  servo_y.write(SERVO_Y_CENTER + 2);
+  delay(50);
+  servo_x.write(SERVO_X_CENTER);
+  servo_y.write(SERVO_Y_CENTER);
 }
 
 void loop() {
