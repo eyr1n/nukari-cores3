@@ -47,10 +47,10 @@ std::unique_ptr<AudioFileSource> Speech::synthesize(const char *text, float joy,
   request["text"] = text;
   request["voice"] = AIVOICE_VOICE;
   request["sample_rate"] = SAMPLE_RATE;
-  JsonObject styles = request["parameters"]["styles"].to<JsonObject>();
-  styles["J"] = joy;
-  styles["A"] = anger;
-  styles["S"] = sorrow;
+  JsonObject style_color = request["parameters"]["style_color"].to<JsonObject>();
+  style_color["J"] = joy;
+  style_color["A"] = anger;
+  style_color["S"] = sorrow;
 
   AIVoiceClient aivoice(CF_ACCESS_CLIENT_ID, CF_ACCESS_CLIENT_SECRET);
   auto source = aivoice.synthesize(request);
